@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.0.7
+
+Release: 2026-11-29
+
+* fixed deleting accounts with dashboards marked as deleted
+* fixed allowing the creation of short URLs after the first successful payment
+* fixed test data import
+
 ## 3.0.6
 
 Release: 2026-11-27
