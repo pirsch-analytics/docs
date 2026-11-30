@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.9
+
+Release: 2026-11-30
+
+* fixed sampling
+
 ## 3.0.8
 
 Release: 2026-11-30
