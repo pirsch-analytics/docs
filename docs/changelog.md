@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.8
+
+Release: 2026-11-30
+
+* fixed generating line chart for reports without previous data
+
 ## 3.0.7
 
 Release: 2026-11-29
