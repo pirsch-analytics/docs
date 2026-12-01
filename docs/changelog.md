@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.0.10
+
+Release: unreleased
+
+* added reply-to name
+* added translations for emails
+* fixed typos and small errors in email templates
+
 ## 3.0.9
 
 Release: 2026-11-30
