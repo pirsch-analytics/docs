@@ -2,11 +2,12 @@
 
 ## 3.0.10
 
-Release: unreleased
+Release: 2026-12-02
 
 * added reply-to name
 * added translations for emails
 * fixed typos and small errors in email templates
+* fixed adding multiple filters of the same type
 
 ## 3.0.9
 
