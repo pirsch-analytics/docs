@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.0.11
+
+Release: 2026-12-03
+
+* updated Pirsch core
+* added salt rotation for fingerprinting
+* added options to disable/enable request/IP logging for individual dashboards
+* updated dependencies
+
 ## 3.0.10
 
 Release: 2026-12-02
