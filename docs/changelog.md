@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.12
+
+Release: 2026-12-03
+
+* fixed failed session locks being dropped silently
+
 ## 3.0.11
 
 Release: 2026-12-03
