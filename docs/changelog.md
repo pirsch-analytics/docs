@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.13
+
+Release: 2026-12-03
+
+* added IP whitelist
+
 ## 3.0.12
 
 Release: 2026-12-03
