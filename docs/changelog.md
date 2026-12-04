@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.0.15
+
+Release: unreleased
+
+* improved dashboard design
+* fixed translations (grammar, typos, formulations, ...)
+
 ## 3.0.14
 
 Release: 2026-12-03
