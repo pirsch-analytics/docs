@@ -2,7 +2,7 @@
 
 ## 3.0.15
 
-Release: unreleased
+Release: 2026-12-04
 
 * improved dashboard design
 * fixed translations (grammar, typos, formulations, ...)
