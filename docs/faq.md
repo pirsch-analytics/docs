@@ -2,7 +2,11 @@
 
 ## Where Do I Find My Invoices?
 
-You can find your invoices in the Stripe portal. Navigate to the billing page from the top-right menu and click **Manage Your Subscription**.
+You can find your invoices in the Stripe portal. Navigate to the billing page from the top-right menu and click **Manage Subscription** and then again **Manage** for your current plan (Standard or Plus).
+
+## How Do I Up- Or Downgrade My Subscription?
+
+To upgrade or downgrade your subscription, navigate to the Stripe portal. From the top-right menu, navigate to the billing page and click **Manage Subscription**. Then, click **Manage** for your current plan (Standard or Plus). Once you're on the portal, click **Change Plan** (or a similar option) in the top right corner. The exact label and location of the button may differ, but you should be able to find it. Select your new plan and continue.
 
 ## Can I Use (Vercel) Rewrites/Redirects to Proxy the Scripts?
 

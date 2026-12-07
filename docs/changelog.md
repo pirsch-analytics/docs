@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.16
+
+Release: 2026-12-07
+
+* reduced visual noise on the dashboard
+
 ## 3.0.15
 
 Release: 2026-12-04
