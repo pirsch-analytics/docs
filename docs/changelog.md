@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.0.17
+
+Release: 2026-12-11
+
+* fixed resetting sessions when UTM source is passed between internal domains
+* updated dependencies
+
 ## 3.0.16
 
 Release: 2026-12-07
