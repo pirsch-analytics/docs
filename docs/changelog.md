@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.0.18
+
+Release: 2026-12-12
+
+* added referrer name filter fallback
+* improved security (password resets, token handling and validation, request limiting, ...)
+* fixed filtering by referrer vs referrer name
+* fixed referrer name label
+* updated dependencies
+
 ## 3.0.17
 
 Release: 2026-12-11
