@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.0.19
+
+Release: unreleased
+
+* minor security fix
+* fixed reading options in JS snippets
+* fixed encoding URL parameters in JS snippets
+* fixed data-pirsch-duration accepting invalid values in JS snippets
+* fixed cancelling script executing if one custom event step fails
+* added new operators for numeric filters (greater, greater or equal, less, less or equal)
+* added new numeric filters for the number of page views, bounced, session duration, event metadata, number of events per session, and time on page
+* added default IP whitelist including the Apply Privacy Relay
+* updated User-Agent blacklist
+* updated dependencies
+
 ## 3.0.18
 
 Release: 2026-12-12
