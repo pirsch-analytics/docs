@@ -9,9 +9,12 @@ Release: unreleased
 * fixed encoding URL parameters in JS snippets
 * fixed data-pirsch-duration accepting invalid values in JS snippets
 * fixed cancelling script executing if one custom event step fails
+* fixed showing the last funnel step in comparison mode
 * added new operators for numeric filters (greater, greater or equal, less, less or equal)
 * added new numeric filters for the number of page views, bounced, session duration, event metadata, number of events per session, and time on page
 * added default IP whitelist including the Apply Privacy Relay
+* added growth indicators for funnel steps
+* improved error message when creating a short link without having a (paid) subscription
 * updated User-Agent blacklist
 * updated dependencies
 
