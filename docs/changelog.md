@@ -2,7 +2,7 @@
 
 ## 3.0.19
 
-Release: unreleased
+Release: 2026-12-15
 
 * minor security fix
 * fixed reading options in JS snippets
