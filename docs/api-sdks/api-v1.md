@@ -1219,7 +1219,7 @@ Funnels must be defined before they can be queried. The `funnel_id` query parame
 
 ### Visitor Journey
 
-This endpoint returns the visitor journey. Without any steps, it returns the entry pages (or the exit pages if `reverse` is set) as starting points. With steps, it returns the page views and events that directly followed the last step (or directly preceded it if `reverse` is set), like the "Visitor Journey" panel on the dashboard. The filter is applied to the first step.
+This endpoint returns the visitor journey. Without any steps, it returns the entry pages (or the exit pages if `reverse` is set) as starting points. With steps, it returns the page views and events that directly followed the last step (or directly preceded it if `reverse` is set), like the "Visitor Journey" panel on the dashboard. The filter is applied to the first step. This endpoint requires the Plus plan.
 
 | Parameter | Required | Example | Format/Description |
 | - | - | - | - |
