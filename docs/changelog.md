@@ -6,6 +6,7 @@ Release: unreleased
 
 * added panel to analyze the visitor journey
 * added consecutive and reverse options to funnels
+* added panel sorting and easier settings access to the main dashboard
 * updated Altcha
 * fixed toggle radius for period selection
 * updated dependencies
