@@ -201,6 +201,8 @@ The following list contains all possible filter options. Only the required field
 
 You can test whether a value is not present in the result set by prepending it with the `!` prefix, such as `?path=!/home`. To test whether a value contains a string, prefix it with `~`, such as `?path=~blog`. To test whether a value does not contain a string by prepending the `^` prefix, such as `?path=^blog`.
 
+Numeric filters (`page_views`, `duration`, `bounced`, `session_events`, `session_events_(event)`, `time_on_page`, and numeric event metadata values) additionally support the comparison prefixes `>`, `>=`, `<`, and `<=`, such as `?page_views=>=3`. Values compared for equality are combined using OR, all other comparisons using AND, so ranges can be expressed by setting the parameter twice, such as `?duration=>=60&duration=<=300`.
+
 ::: details FILTER OPTIONS
 | Parameter | Required | Example | Format/Description |
 | - | - | - | - |
@@ -219,7 +221,7 @@ You can test whether a value is not present in the result set by prepending it w
 | pattern | no | (?i)^\\/path/[^\\/]+$ | A [regular expression](https://github.com/google/re2/wiki/Syntax) to filter and group pages. |
 | event | no | Button clicked | The name of an event to filter for. |
 | event_meta_key | no | Clicks | The event meta key to filter for. This field is used to break down a single event. |
-| meta_(key) | no | `meta_key0=value0&meta_key1=value1` | The event metadata key and values to filter for. Multiple keys can be set by prefixing them using `meta_` and appending them to the URL. Only events with all key-value pairs are returned. |
+| meta_(key) | no | `meta_key0=value0&meta_key1=value1` | The event metadata key and values to filter for. Multiple keys can be set by prefixing them using `meta_` and appending them to the URL. Only events with all key-value pairs are returned. Numeric values can be compared using the comparison prefixes, such as `meta_price=>10`. |
 | language | no | en | ISO-639-1 language code, like en for English. |
 | country | no | jp | ISO-3166 Alpha-2 country code, like jp for Japan. |
 | city | no | London | Name of a city. |
@@ -239,6 +241,12 @@ You can test whether a value is not present in the result set by prepending it w
 | custom_metric_key | no | integer | The custom metric key used to aggregate statistics. This will be used to parse the an event metadata value. Used in combination with the `custom_metric_type`. |
 | tag | no | author | The tag key to filter for. This field is used to break down a single tag. |
 | tag_(key) | no | `tag_key0=value0&tag_key1=value1` | The tag key and values to filter for. Multiple keys can be set by prefixing them using `tag_` and appending them to the URL. Only results with all key-value pairs are returned. |
+| page_views | no | >=3 | The number of page views per session. |
+| duration | no | >60 | The session duration in seconds. |
+| bounced | no | true | Whether the session bounced (true or false). |
+| session_events | no | >0 | The number of events per session. |
+| session_events_(event) | no | `session_events_Signup=>=1` | The number of events with the given name per session. Multiple events can be set by prefixing them using `session_events_`. |
+| time_on_page | no | >30 | The time spent on a page in seconds. |
 | visitor_id | no | 1234... | Sets the visitor ID to return details for a single session. The `session_id` must also be set. |
 | session_id | no | 1234... | Sets the session ID to return details for a single session. The `visitor_id` must also be set. |
 | offset | no | 0 | Sets the offset for the result set. |
@@ -1202,6 +1210,40 @@ Funnels must be defined before they can be queried. The `funnel_id` query parame
             "relative_previous_visitors": 1,
             "dropped": 73,
             "drop_off": 0.57
+        },
+        // ...
+    ]
+}
+```
+:::
+
+### Visitor Journey
+
+This endpoint returns the visitor journey. Without any steps, it returns the entry pages (or the exit pages if `reverse` is set) as starting points. With steps, it returns the page views and events that directly followed the last step (or directly preceded it if `reverse` is set), like the "Visitor Journey" panel on the dashboard. The filter is applied to the first step.
+
+| Parameter | Required | Example | Format/Description |
+| - | - | - | - |
+| steps | no | `[{"path":"/"},{"event":"Signup","meta_key":"plan","meta_value":"pro"}]` | A JSON encoded list of selected steps (URL encoded). Each step must either have a `path` or an `event`. Events can optionally be narrowed down by an event metadata key and value. The first step must be a path. A maximum of 20 steps is allowed. |
+| reverse | no | true | Starts at the exit pages and walks backwards in time. |
+| search | no | pricing | Filters the results by path or event name (contains). |
+| limit | no | 100 | Limits the number of results (default 100, maximum 1000). |
+
+`GET /api/v1/statistics/journey?steps=[{"path":"/"}]`
+
+::: details EXAMPLE RESPONSE
+```JSON
+{
+    "total_visitors": 5900, // visitors for the period and filter
+    "visitors": 2421, // visitors that went through all selected steps
+    "no_further_action": 1987, // visitors without a page view or event after the selected steps
+    "actions": [
+        {
+            "path": "/pricing",
+            "visitors": 112
+        },
+        {
+            "event": "Signup",
+            "visitors": 34
         },
         // ...
     ]
@@ -2736,6 +2778,7 @@ This endpoint creates a new email report.
     "domain_id": "0DJ0mo934",
     "emails": ["member@foo.com", "member@bar.com"],
     "reply_to": "replyto@example.com",
+    "reply_to_name": "Reply To", // optional
     "interval": 1, // weeks or 0 for daily
     "start_date": "2026-02-16", // first report will be send out on this date, or null
     "link_to": "dashboard", // empty/dashboard, public, custom
@@ -2759,6 +2802,7 @@ This endpoint creates a new email report.
         "domain_id": "0DJ0mo934",
         "email": "...",
         "reply_to": "replyto@example.com",
+        "reply_to_name": "Reply To",
         "interval": 1,
         "link_to": "dashboard",
         "visitor_graph": true,
@@ -2785,6 +2829,7 @@ This endpoint updates an existing email report.
 {
     "id": "A5kgYzK14m",
     "reply_to": "replyto@example.com",
+    "reply_to_name": "Reply To", // optional
     "interval": 4, // weeks or 0 for daily
     "link_to": "public", // empty/dashboard, public, custom
     "visitor_graph": true,
@@ -2806,6 +2851,7 @@ This endpoint updates an existing email report.
     "domain_id": "0DJ0mo934",
     "email": "...",
     "reply_to": "replyto@example.com",
+    "reply_to_name": "Reply To",
     "interval": 4,
     "link_to": "public",
     "visitor_graph": true,
@@ -3211,6 +3257,9 @@ This endpoint lists all funnels. The optional `search` parameter can be used to 
         "mod_time": "2021-05-22T10:11:12.123456Z",
         "domain_id": "0DJ0mo934",
         "name": "Funnel",
+        "tags": ["tag"],
+        "consecutive": false,
+        "reverse": false,
         "steps": [
             {
                 "id": "i4OMo204x",
@@ -3246,7 +3295,13 @@ This endpoint lists all funnels. The optional `search` parameter can be used to 
                     "tag": [ /*...*/ ],
                     "event_name": [ /*...*/ ],
                     "event_meta_key": [ /*...*/ ],
-                    "event_meta": : { /* key-value pairs */ }
+                    "event_meta": { /* key-value pairs */ },
+                    "page_views": [ /*...*/ ],
+                    "duration": [ /*...*/ ],
+                    "bounced": [ /*...*/ ],
+                    "session_events": [ /*...*/ ],
+                    "event_count": { /* event name and number of events per session */ },
+                    "time_on_page": [ /*...*/ ]
                 }
             },
             // ...
@@ -3261,6 +3316,8 @@ This endpoint lists all funnels. The optional `search` parameter can be used to 
 
 This endpoint creates or updates a funnel. If the ID is set, the funnel will be updated, otherwise a new funnel is created.
 
+If `consecutive` is set, a step only counts if it's the very next page view or event after the previous step. If `reverse` is set, each step must happen before the previous step, which can be used to analyze the path leading to a page. Numeric filter fields support the same prefixes as the statistics filter (`!`, `>`, `>=`, `<`, `<=`).
+
 `POST /api/v1/funnel`
 
 ::: details EXAMPLE REQUEST
@@ -3269,6 +3326,9 @@ This endpoint creates or updates a funnel. If the ID is set, the funnel will be 
     "domain_id": "0DJ0mo934",
     "id": "A5kgYzK14m", // optional
     "name": "Funnel",
+    "tags": ["tag"], // optional
+    "consecutive": false, // optional
+    "reverse": false, // optional
     "steps": [
         {
             "name": "Step 1",
@@ -3290,6 +3350,9 @@ This endpoint creates or updates a funnel. If the ID is set, the funnel will be 
     "mod_time": "2021-05-22T10:11:12.123456Z",
     "domain_id": "0DJ0mo934",
     "name": "Funnel",
+    "tags": ["tag"],
+    "consecutive": false,
+    "reverse": false,
     "steps": [
         {
             "id": "i4OMo204x",
@@ -3598,6 +3661,13 @@ This endpoint creates a new view or updates an existing view. It updates an exis
     "tag": ["tag"],
     "tag_key": ["tag_key"],
     "tag_value": ["tag_value"],
+    "page_views": [">=3"],
+    "duration": null,
+    "bounced": ["false"],
+    "session_events": null,
+    "session_event_key": ["Signup"], // event names for session_event_value
+    "session_event_value": [">=1"], // number of events per session for the event at the same index in session_event_key
+    "time_on_page": null,
     "visitor_id": 12345,
     "session_id": 12345
 }
@@ -3646,6 +3716,13 @@ This endpoint creates a new view or updates an existing view. It updates an exis
     "tag": ["tag"],
     "tag_key": ["tag_key"],
     "tag_value": ["tag_value"],
+    "page_views": [">=3"],
+    "duration": null,
+    "bounced": ["false"],
+    "session_events": null,
+    "session_event_key": ["Signup"], // event names for session_event_value
+    "session_event_value": [">=1"], // number of events per session for the event at the same index in session_event_key
+    "time_on_page": null,
     "visitor_id": 12345,
     "session_id": 12345
 }

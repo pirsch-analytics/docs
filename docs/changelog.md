@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.0.20
+
+Release: unreleased
+
+* added panel to analyze the visitor journey
+* added consecutive and reverse options to funnels
+* updated Altcha
+* fixed toggle radius for period selection
+* updated dependencies
+
 ## 3.0.19
 
 Release: 2026-12-15

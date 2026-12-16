@@ -31,6 +31,11 @@ Each step in the funnel only considers visitors from the previous step, but it d
 
 In this example, you may not care about the overview and specific product pages, but you do want to see how many products were sold through the `/hello` entry page. In this case, you can set up a two-step funnel with `/hello` as the entry page for the first step and `Purchase` as the event for the second step. Steps 2 and 3 have no effect on the funnel and are simply ignored. What the visitor did between these two funnel steps won't be taken into account.
 
+You can change this behavior using two options in the funnel dialog:
+
+* **Steps Must Follow Directly**: A step only counts if it's the very next page view or event after the previous step. In the example above, a funnel from `/hello` to `Purchase` would no longer match, because the visitor viewed other pages in between.
+* **Reverse Order**: Each step must happen before the previous step. This is useful for analyzing the path leading to a page, such as the pages visited before the checkout.
+
 ## Evaluating a Funnel
 
 Once you've created your first funnel, it will immediately start collecting data (if you have any). Click on the funnel card in the list to expand it. The funnel is loaded and the steps are displayed. The panel will now display:
