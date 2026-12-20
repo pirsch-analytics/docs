@@ -257,7 +257,28 @@ Numeric filters (`page_views`, `duration`, `bounced`, `session_events`, `session
 | direction | no | desc | Sort results in ascending (asc) or descending (desc) order. This is only available for pages, entry/exit pages, referrers, UTM statistics, conversion goals, events, demographics, and device statistics. |
 | search | no | /home | Search the primary field for given string (contains). For pages this is the path, for browsers the browser name, and so on. This is only available for pages, entry/exit pages, referrers, UTM statistics, conversion goals, events, demographics, and device statistics. |
 | keyword | no | keyword | A Google Search Console keyword. Only used when reading the pages for a specified keyword. |
+| compare_from | no | 2021-05-01 | The start date (YYYY-MM-DD) of the comparison period. Must be set together with `compare_to`. See "Comparing Periods" below. |
+| compare_to | no | 2021-05-07 | The end date (YYYY-MM-DD) of the comparison period. Must be set together with `compare_from`. |
 :::
+
+#### Comparing Periods
+
+Endpoints returning a list of statistics (hostnames, pages, entry/exit pages, event pages, referrers, channels, UTM parameters, conversion goals, events, event metadata, tags, countries, regions, cities, languages, operating systems and browsers (including versions), and screen classes) accept a comparison period using `compare_from` and `compare_to`. Each result row then contains a `previous` object with the same fields for the comparison period. The rows, sorting, and pagination are determined by the selected period only. Rows that didn't exist in the comparison period contain zero values.
+
+```JSON
+[
+    {
+        "path": "/",
+        "visitors": 42,
+        // ...
+        "previous": {
+            "path": "/",
+            "visitors": 37,
+            // ...
+        }
+    }
+]
+```
 
 ### Filter Options
 
