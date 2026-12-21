@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.21
+
+Release: 2026-12-21
+
+* fixed filtering referrers
+
 ## 3.0.20
 
 Release: 2026-12-21
