@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.22
+
+Release: 2026-12-22
+
+* fixed grouping metadata keys for the event name
+
 ## 3.0.21
 
 Release: 2026-12-21
