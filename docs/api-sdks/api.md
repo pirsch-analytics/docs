@@ -30,17 +30,26 @@ Each client is assigned a role. A role is a set of permissions, each granting re
 
 | Role | Description |
 |---|---|
-| `owner` | All permissions. |
-| `admin` | All permissions except for billing. |
-| `editor` | Read statistics and settings, and manage funnels, goals, annotations, links, views, and reports. |
-| `viewer` | Read statistics, funnels, goals, annotations, links, views, and members. |
+| `admin` | All permissions (except for billing). |
+| `editor` | Read statistics, settings, and the team, and manage funnels, goals, annotations, links, views, and reports. |
+| `viewer` | Read statistics, funnels, goals, annotations, links, views, members, and the team. |
 | `ingest` | Send page views, events, and sessions (`ingest:w`) only. |
+
+There is no owner role. The owner of a dashboard or team always has all permissions.
+
+Permissions only apply to the level of the client and below. For example, `account:w` has no effect for a dashboard client. Destructive actions are granted on the level above the resource they affect, so that a client can never delete the resource it belongs to:
+
+* `dashboards:w` (team or account) allows creating and deleting dashboards and their statistics. A dashboard client can't delete its own dashboard, but a team client can delete the dashboards of the team.
+* `teams:w` (account) allows creating, renaming, and deleting teams.
+* Deleting the account and changing the billing are not possible using the API.
 
 With Pirsch Plus, you can create custom roles with any combination of permissions for your account or team. Custom roles stay usable if the subscription ends, but they can no longer be created or edited.
 
-API clients can never manage clients, roles, or members (`clients:w`, `roles:w`, and `members:w` are never granted to clients).
+Dashboard clients and members can use the custom roles of the dashboard owner's account or of the dashboard's team. If the owner changes (ownership transfer) or the dashboard is added to or removed from a team (including deleting the team), custom roles that can no longer be used for the dashboard are copied to the account of the new owner, with the same name, description, and permissions. The clients and members of the dashboard are moved to the copies, so that the previous owner or team can no longer change their permissions. The original roles are not changed.
 
-`GET /permissions` lists all resources and the permissions of the predefined roles.
+API clients can manage clients, roles, and members (`clients:w`, `roles:w`, `members:w`) only on levels below their own, so that they can never change their own access. For example, a team client can create and delete clients for the dashboards of the team, and an account client for all teams and dashboards, but neither can manage the clients of its own team or account. Clients can't be granted more permissions than the client (or user) creating them has. Deleting the account and changing the billing (`billing:w`) are never possible using the API.
+
+`GET /permissions` lists all resources and the permissions of the predefined roles. `GET /dashboards/{dashboard_id}/roles`, `GET /teams/{team_id}/roles`, and `GET /account/roles` list the roles with the permissions effective on that level (add `?clients=true` for the permissions effective for clients).
 
 ## IDs
 
@@ -80,7 +89,8 @@ Errors are returned with an HTTP status code and a list of errors. The `code` is
 | 403 | `request_denied` | Data is not accepted, for example, if the dashboard owner has no active subscription or exceeded the limit. |
 | 404 | `not_found` | The resource doesn't exist, or the client has no access to it. |
 | 429 | `rate_limited` | Too many requests. See the `X-RateLimit-*` and `Retry-After` headers. |
-| 500 | `internal_error` | An unexpected error occurred. |
+| 500 | `internal_error` | An unexpected error occurred. The response contains a `time` you can provide when reporting the error. |
+| 503 | `timeout` | The statistics query took too long (60 seconds, or 20 seconds without authentication). Try again with a shorter period or fewer filters. |
 
 API version 2 only changes in a backwards compatible way. New fields and endpoints may be added, so make sure to ignore unknown fields in responses.
 
@@ -251,7 +261,7 @@ Extends sessions to prevent them from being counted as bounced. The `ip`, `user_
 
 `pa.js` uses the browser endpoints `/ingest/browser/page-view`, `/ingest/browser/event`, and `/ingest/browser/session`. They identify the dashboard using the identification code and the hostname of the URL and don't require a client.
 
-The script uses API version 2 by default. If `data-hit-endpoint`, `data-event-endpoint`, or `data-session-endpoint` are set (for example, to [proxy requests](/advanced/proxy)), the script keeps using API version 1 for these requests, so existing setups continue to work without changes. To send data to multiple dashboards, use the `data-domain` attribute as described for [rollup views](/advanced/domains-rollup).
+The script uses API version 2 by default. If `data-hit-endpoint`, `data-event-endpoint`, or `data-session-endpoint` are set (for example, to [proxy requests](/advanced/proxy)), the script keeps using API version 1 for these requests, so existing setups continue to work without changes. The browser endpoints only use the `referrer` field of the request body. The `Referer` header is ignored, as it contains the current page for requests sent by the script. To send data to multiple dashboards, use the `data-domain` attribute as described for [rollup views](/advanced/domains-rollup).
 
 ## Statistics
 
@@ -433,3 +443,16 @@ Returns the page views and events following the last step (or preceding the firs
 ### Public Dashboards and Access Links
 
 Statistics of public dashboards can be read without authentication. For dashboards shared using an access link, pass the code from the link as the `access` query parameter. Both only grant read access.
+
+Requests without authentication have lower limits for reports and funnels and time out after 20 seconds:
+
+| Limit | Authenticated | Without authentication |
+|---|---|---|
+| Dimensions | 50 | 30 |
+| Metrics | 50 | 32 |
+| Order by fields | 10 | 6 |
+| Filter nesting | 5 | 3 |
+| Filters (including groups) | 200 | 100 |
+| Values per filter | 1,000 | 150 |
+| Results per page | 10,000 | 10,000 |
+| Funnel steps | 20 | 20 |

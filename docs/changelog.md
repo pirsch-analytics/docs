@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.1.0
+
+Release: unreleased
+
+* added new API v2 in beta
+* API v1 is now marked as "legacy" (but keeps working indefinitely)
+
 ## 3.0.22
 
 Release: 2026-12-22
