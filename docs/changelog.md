@@ -7,6 +7,8 @@ Release: unreleased
 * added new API v2 in beta
 * added new fine-grained permission model
 * API v1 is now marked as "legacy" (but keeps working indefinitely)
+* optimized loading statistics on the dashboard
+* updated dependencies
 
 ## 3.0.22
 
