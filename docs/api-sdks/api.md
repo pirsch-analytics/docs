@@ -63,6 +63,7 @@ IDs carry a prefix to identify their type, like `dash_KLV1eJzdGw` for a dashboar
 | `cli_` | API client |
 | `role_` | Custom role |
 | `goal_` | Conversion goal |
+| `funnel_` | Funnel |
 
 ## Errors
 
@@ -140,6 +141,42 @@ Lists the conversion goals of the dashboard (requires `goals:r`). The `pattern` 
         "custom_metric_total_goal": null,
         "custom_metric_avg_goal": null,
         "tags": []
+    }
+]
+```
+:::
+
+### Funnels
+
+`GET /dashboards/{dashboard_id}/funnels`
+
+Lists the funnel definitions of the dashboard (requires `funnels:r`). The `filter` of each step can be passed to the steps of a [funnel request](#funnels-1) as is. The `fields` are the step definition as configured in the dashboard. Funnels require Pirsch Plus. Without it, an empty list is returned.
+
+::: details EXAMPLE RESPONSE
+```JSON
+[
+    {
+        "id": "funnel_Mdz7x8Wn1b",
+        "name": "Sign Up",
+        "tags": ["marketing"],
+        "consecutive": false,
+        "reverse": false,
+        "steps": [
+            {
+                "name": "Home",
+                "filter": [
+                    {"operator": "or", "filter": [{"dimension": "path", "operator": "is", "values": ["/"]}]}
+                ],
+                "fields": {"path": ["/"]}
+            },
+            {
+                "name": "Sign Up",
+                "filter": [
+                    {"operator": "or", "filter": [{"dimension": "event", "operator": "is", "values": ["Sign Up"]}]}
+                ],
+                "fields": {"event_name": ["Sign Up"]}
+            }
+        ]
     }
 ]
 ```
