@@ -2,7 +2,7 @@
 
 This document describes the API endpoints used to interact with Pirsch. The easiest way to get started is to use one of the client SDKs. If you're looking for how to integrate Pirsch into your backend to collect traffic, please see the [server-side integration](/get-started/backend-integration).
 
-If you're just getting started, we recommend reading the [API guide](/api-sdks/api-guide).
+If you're just getting started, we recommend reading the [API guide](/api-sdks/api-guide-v1).
 
 ::: info
 Note that the examples do not necessarily show correct data. IDs from a request may not match the response. You should also be careful not to confuse IDs in their context. Fields are often just called **id**, but they represent different objects.
@@ -1677,7 +1677,7 @@ This endpoint deletes a domain.
 
 ### Listing Domains
 
-This endpoint is described in more detail in the [Statistics section](/api-sdks/api#getting-the-domain-id). It returns all domains for a user client or a specific domain for the ID, subdomain, custom domain, or access code. The optional `search` parameter can be used to filter the result set by the hostname.
+This endpoint is described in more detail in the [Statistics section](/api-sdks/api-v1#getting-the-domain-id). It returns all domains for a user client or a specific domain for the ID, subdomain, custom domain, or access code. The optional `search` parameter can be used to filter the result set by the hostname.
 
 ```
 GET /api/v1/domain?search=hostname

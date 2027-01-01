@@ -60,7 +60,7 @@ client.hit(client.hitFromRequest(request)).catch(error => {
 });
 ```
 
-If you don't see any errors and you still don't see any statistics on your dashboard. Make sure all fields in [the request](/api-sdks/api#sending-page-views) are correct.
+If you don't see any errors and you still don't see any statistics on your dashboard. Make sure all fields in [the request](/api-sdks/api-v1#sending-page-views) are correct.
 
 We block certain IP addresses, so if your service is behind a load balancer or proxy, make sure it's forwarded to your server correctly, otherwise we'll get your server's IP address instead of the visitor's IP address. For example, most reverse proxies will return the visitor's real IP address in the `X-Forwarded-For` header. Our SDKs help you deal with these situations.
 
