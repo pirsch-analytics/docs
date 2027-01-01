@@ -524,7 +524,7 @@ Adds the question to a conversation and returns the answer. Set `conversation_id
 ```
 :::
 
-The answer is returned as Markdown in `content`. Charts created by Pirsch AI are referenced using placeholders like `{{chart:1}}` (starting at 1). The `parts` contain the answer rendered as HTML (safe to display) and the charts (`chart` is the index in `charts`, starting at 0) in the order they should be displayed. The `type` of a chart is `line`, `bar`, `horizontal_bar`, `pie`, or `doughnut`, and the `format` of the values is `number`, `percent` (fractions between 0 and 1), or `duration` (seconds). Datasets with `compare` set contain the values of a compared period.
+The answer is returned as Markdown in `content`. Charts created by Pirsch AI are referenced using placeholders like <code v-pre>{{chart:1}}</code> (starting at 1). The `parts` contain the answer rendered as HTML (safe to display) and the charts (`chart` is the index in `charts`, starting at 0) in the order they should be displayed. The `type` of a chart is `line`, `bar`, `horizontal_bar`, `pie`, or `doughnut`, and the `format` of the values is `number`, `percent` (fractions between 0 and 1), or `duration` (seconds). Datasets with `compare` set contain the values of a compared period.
 
 ::: details EXAMPLE RESPONSE
 ```JSON

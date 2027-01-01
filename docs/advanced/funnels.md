@@ -16,7 +16,7 @@ Funnels are a Pirsch Plus feature.
 
 ## Creating a Funnel
 
-Funnels must be created in advance on the dashboard or via the [API](/api-sdks/api#managing-funnels). To create a new funnel, navigate to the funnel page and click **Add Funnel**. A dialog will appear where you can choose a name and add up to eight steps.
+Funnels must be created in advance on the dashboard or via the [API](/api-sdks/api-v1#creating-and-updating-a-funnel). To create a new funnel, navigate to the funnel page and click **Add Funnel**. A dialog will appear where you can choose a name and add up to eight steps.
 
 ![Funnel Dialog](../static/advanced/funnel/funnel-creation.png)
 

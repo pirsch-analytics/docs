@@ -63,4 +63,4 @@ Referrers for additional domains will not be counted. If you have set up a domai
 
 ## Using the Server-Side Integration
 
-Rollup views and additional domains can also be used via server-side integration. You'll need a [client](/api-sdks/api#creating-a-client) to make the same requests as above from your server.
+Rollup views and additional domains can also be used via server-side integration. You'll need a [client](/api-sdks/api-v1#creating-a-client) to make the same requests as above from your server.

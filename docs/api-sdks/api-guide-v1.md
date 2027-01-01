@@ -1,6 +1,6 @@
 # API Guide v1
 
-In this guide you'll learn how to use the API. The full reference can be found [here](/api-sdks/api).
+In this guide you'll learn how to use the API. The full reference can be found [here](/api-sdks/api-v1).
 
 ::: info
 A demo repository can be found on [GitHub](https://github.com/pirsch-analytics/demo).
@@ -14,7 +14,7 @@ To create a new client, navigate to the **Integration Settings** or **Account Se
 
 The scopes define the client's capabilities. You can create a read-only client by disabling all write operations.
 
-The type can be either **oAuth** or **Access Key**. An oAuth client requires you to [get an access token](/api-sdks/api-guide#getting-an-access-token) before you can make any authorized requests. The **Access Key** type can be used for write-only operations. It only has a secret and doesn't require you to request an access token first, which is useful for stateless applications such as a PHP client that cannot reuse an access token multiple times.
+The type can be either **oAuth** or **Access Key**. An oAuth client requires you to [get an access token](/api-sdks/api-guide-v1#getting-an-access-token) before you can make any authorized requests. The **Access Key** type can be used for write-only operations. It only has a secret and doesn't require you to request an access token first, which is useful for stateless applications such as a PHP client that cannot reuse an access token multiple times.
 
 ![Clients](../static/api-sdks/create-client.png)
 
@@ -76,7 +76,7 @@ There are two sample requests in this section:
 * Sending a page view
 * Reading statistics
 
-See the [API reference](/api-sdks/api) for a list of available endpoints.
+See the [API reference](/api-sdks/api-v1) for a list of available endpoints.
 
 ### Error Handling
 
@@ -281,4 +281,4 @@ In this example, the domain ID is `A5kgYzK14m` and there is only a start and end
 
 The results can be further broken down by adding more filters. For example, adding `&language=en` will return results for English speaking visitors only. You can add multiple filters of the same type. Adding `&city=London&city=Berlin` will only return results for visitors from London **or** Berlin.
 
-A full list of parameters can be found in the [API Reference](/api-sdks/api#filter).
+A full list of parameters can be found in the [API Reference](/api-sdks/api-v1#filter).
