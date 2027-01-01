@@ -20,6 +20,10 @@ To remove a member, just click on the trash icon.
 
 ![Access Management](../static/advanced/settings-access.png)
 
+## Pirsch AI
+
+Members can use [Pirsch AI](/advanced/ai) if their role includes the "Pirsch AI" permission (admin, editor, and viewer do by default). Conversations are private for each member. Pirsch AI isn't available on public dashboards or with access links.
+
 ## Teams
 
 Please refer to the [teams article](/advanced/teams).

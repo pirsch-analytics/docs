@@ -26,6 +26,12 @@ Both page views and events count toward your page view limit. When you renew ses
 
 Deleted domains count against your pageview limit and are reset at the end of your billing cycle.
 
+## Pirsch AI Budget
+
+Each Pirsch Plus subscription includes a budget of 1 € per billing period for [Pirsch AI](/advanced/ai). It is used for all questions asked on your dashboards, including the questions of your team members, dashboard members, and API clients. The cost of a question depends on its length, the statistics Pirsch AI needs to read, and the length of the answer. Most questions cost a fraction of a cent.
+
+The Billing page shows how much of the budget has been used in the current billing period and how much is remaining. Once the budget has been used up, Pirsch AI can't be used on your dashboards until the budget is reset at the end of the billing period, together with the page view limit. If you need a higher budget, please [contact our support](mailto:support@pirsch.io).
+
 ## Where Do I Find My Invoices?
 
 You can find your invoices in the Stripe portal. Navigate to the Billing page from the top right menu and click **Manage Your Subscription**.

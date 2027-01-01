@@ -1,6 +1,6 @@
 # API v2
 
-This document describes version 2 of the Pirsch API. API version 2 is currently in development. It covers data ingestion and statistics for now. Everything else is still available through [API version 1](/api-sdks/api-v1), which continues to work unchanged.
+This document describes version 2 of the Pirsch API. API version 2 is currently in development. It covers data ingestion, statistics, and [Pirsch AI](#pirsch-ai) for now. Everything else is still available through [API version 1](/api-sdks/api-v1), which continues to work unchanged.
 
 ::: info
 All endpoints are relative to `https://api.pirsch.io/api/v2`. Requests and responses use JSON.
@@ -31,8 +31,8 @@ Each client is assigned a role. A role is a set of permissions, each granting re
 | Role | Description |
 |---|---|
 | `admin` | All permissions (except for billing). |
-| `editor` | Read statistics, settings, and the team, and manage funnels, goals, annotations, links, views, and reports. |
-| `viewer` | Read statistics, funnels, goals, annotations, links, views, members, and the team. |
+| `editor` | Read statistics, settings, and the team, use Pirsch AI, and manage funnels, goals, annotations, links, views, and reports. |
+| `viewer` | Read statistics, funnels, goals, annotations, links, views, members, and the team, and use Pirsch AI. |
 | `ingest` | Send page views, events, and sessions (`ingest:w`) only. |
 
 There is no owner role. The owner of a dashboard or team always has all permissions.
@@ -64,6 +64,7 @@ IDs carry a prefix to identify their type, like `dash_KLV1eJzdGw` for a dashboar
 | `role_` | Custom role |
 | `goal_` | Conversion goal |
 | `funnel_` | Funnel |
+| `conv_` | Pirsch AI conversation |
 
 ## Errors
 
@@ -86,12 +87,15 @@ Errors are returned with an HTTP status code and a list of errors. The `code` is
 | 400 | `invalid_request` | The request is invalid. |
 | 401 | `unauthorized` | The client secret is missing or invalid. |
 | 402 | `requires_plus` | The feature requires Pirsch Plus. |
+| 402 | `ai_budget_exceeded` | The Pirsch AI budget of the dashboard owner has been used up for the current billing period. |
 | 403 | `forbidden` | The permission for this action is missing. |
 | 403 | `request_denied` | Data is not accepted, for example, if the dashboard owner has no active subscription or exceeded the limit. |
 | 404 | `not_found` | The resource doesn't exist, or the client has no access to it. |
+| 422 | `off_topic` | Pirsch AI only answers questions about the statistics of the dashboard and Pirsch Analytics. |
 | 429 | `rate_limited` | Too many requests. See the `X-RateLimit-*` and `Retry-After` headers. |
 | 500 | `internal_error` | An unexpected error occurred. The response contains a `time` you can provide when reporting the error. |
-| 503 | `timeout` | The statistics query took too long (60 seconds, or 20 seconds without authentication). Try again with a shorter period or fewer filters. |
+| 503 | `timeout` | The statistics query took too long (60 seconds, or 20 seconds without authentication). Try again with a shorter period or fewer filters. Pirsch AI returns this error if the answer took too long. |
+| 503 | `ai_unavailable` | Pirsch AI is currently unavailable. |
 
 API version 2 only changes in a backwards compatible way. New fields and endpoints may be added, so make sure to ignore unknown fields in responses.
 
@@ -493,3 +497,143 @@ Requests without authentication have lower limits for reports and funnels and ti
 | Values per filter | 1,000 | 150 |
 | Results per page | 10,000 | 10,000 |
 | Funnel steps | 20 | 20 |
+
+## Pirsch AI
+
+[Pirsch AI](/advanced/ai) answers questions about the statistics of a dashboard and creates reports and charts. It reads the statistics using the endpoints of this API with the permissions of the user or client. All endpoints require the `ai:r` permission (granted by the `admin`, `editor`, and `viewer` roles) and `statistics:r`. Pirsch AI can't be used on public dashboards or with access links, and requires Pirsch Plus for asking questions.
+
+Conversations belong to the user or client and the dashboard. They aren't shared with other members or clients. The conversation used last is continued until a new one is started or another one is opened from the history.
+
+### Asking Questions
+
+`POST /dashboards/{dashboard_id}/ai/chat`
+
+Adds the question to a conversation and returns the answer. Set `conversation_id` to add the question to a specific conversation, otherwise the conversation used last is continued (a new one is created if there is none). The `context` is optional and contains the period and filter currently selected (see [period](#period) and [filter](#filter)), which are used if the question doesn't specify them, and the language of the user interface. Answering a question can take up to two minutes.
+
+::: details EXAMPLE REQUEST
+```JSON
+{
+    "conversation_id": "conv_A8b2xQpL4d",
+    "message": "How many visitors did I have per day? Show it as a chart.",
+    "context": {
+        "period": {"from": "2026-12-01", "to": "2026-12-28"},
+        "filter": [],
+        "language": "en"
+    }
+}
+```
+:::
+
+The answer is returned as Markdown in `content`. Charts created by Pirsch AI are referenced using placeholders like `{{chart:1}}` (starting at 1). The `parts` contain the answer rendered as HTML (safe to display) and the charts (`chart` is the index in `charts`, starting at 0) in the order they should be displayed. The `type` of a chart is `line`, `bar`, `horizontal_bar`, `pie`, or `doughnut`, and the `format` of the values is `number`, `percent` (fractions between 0 and 1), or `duration` (seconds). Datasets with `compare` set contain the values of a compared period.
+
+::: details EXAMPLE RESPONSE
+```JSON
+{
+    "conversation_id": "conv_A8b2xQpL4d",
+    "message": {
+        "role": "assistant",
+        "content": "## Visitors per Day\n\n{{chart:1}}\n\nThe 5th of December was the strongest day.",
+        "charts": [
+            {
+                "type": "bar",
+                "title": "Visitors per Day",
+                "labels": ["2026-12-01", "2026-12-02"],
+                "datasets": [{"label": "Visitors", "data": [945, 851]}],
+                "format": "number"
+            }
+        ],
+        "parts": [
+            {"type": "html", "html": "<h2>Visitors per Day</h2>\n", "chart": 0},
+            {"type": "chart", "chart": 0},
+            {"type": "html", "html": "<p>The 5th of December was the strongest day.</p>\n", "chart": 0}
+        ],
+        "time": "2026-12-28T10:00:00Z"
+    }
+}
+```
+:::
+
+Questions that aren't about the statistics of the dashboard or Pirsch Analytics are rejected with the error `off_topic` and aren't added to the conversation. Requests are rate limited (20 per minute) and use the [Pirsch AI budget](/billing#pirsch-ai-budget) of the dashboard owner. If the budget has been used up, the error `ai_budget_exceeded` is returned.
+
+### Conversations
+
+`GET /dashboards/{dashboard_id}/ai/conversation`
+
+Returns the conversation used last including the latest 100 messages in chronological order. The `id` is `null` if there is no conversation yet. The messages have the same format as the answer above. Questions have the role `user` and no parts.
+
+::: details EXAMPLE RESPONSE
+```JSON
+{
+    "id": "conv_A8b2xQpL4d",
+    "messages": [
+        {
+            "role": "user",
+            "content": "How many visitors did I have per day? Show it as a chart.",
+            "charts": [],
+            "parts": [],
+            "time": "2026-12-28T09:59:42Z"
+        },
+        {
+            "role": "assistant",
+            "content": "...",
+            "charts": [],
+            "parts": [],
+            "time": "2026-12-28T10:00:00Z"
+        }
+    ]
+}
+```
+:::
+
+`GET /dashboards/{dashboard_id}/ai/conversations`
+
+Returns the conversation history (up to 100 conversations), starting with the conversation used last. The `title` is the first question. Conversations without messages are not included.
+
+::: details EXAMPLE RESPONSE
+```JSON
+[
+    {
+        "id": "conv_A8b2xQpL4d",
+        "title": "How many visitors did I have per day? Show it as a chart.",
+        "messages": 4,
+        "created": "2026-12-28T09:59:42Z",
+        "updated": "2026-12-28T10:05:10Z"
+    }
+]
+```
+:::
+
+`POST /dashboards/{dashboard_id}/ai/conversations`
+
+Starts a new conversation and returns it (without messages). The previous conversation stays in the history.
+
+`GET /dashboards/{dashboard_id}/ai/conversations/{conversation_id}`
+
+Returns a conversation from the history in the same format as the conversation used last.
+
+`PUT /dashboards/{dashboard_id}/ai/conversations/{conversation_id}`
+
+Opens a conversation from the history, so that it is continued, and returns it.
+
+`DELETE /dashboards/{dashboard_id}/ai/conversations/{conversation_id}`
+
+Deletes a conversation including all messages.
+
+### Budget
+
+`GET /account/ai/budget`
+
+Returns the Pirsch AI budget of the account for the current billing period in euros (requires `billing:r`). The budget is used for questions asked on the dashboards of the account by the owner, members, and API clients, and is reset on the date in `reset`.
+
+::: details EXAMPLE RESPONSE
+```JSON
+{
+    "plus": true,
+    "currency": "EUR",
+    "budget": 1,
+    "remaining": 0.87,
+    "used": 0.13,
+    "reset": "2027-01-30T00:00:00Z"
+}
+```
+:::

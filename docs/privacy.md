@@ -33,6 +33,16 @@ Pirsch collects and stores the following data points, depending on the integrati
 
 The visitor's IP address is never stored or logged!
 
+## Pirsch AI
+
+[Pirsch AI](/advanced/ai) is an optional feature to ask questions about your statistics. It uses the [Hetzner Inference API](https://www.hetzner.com/ai/inference-api/), which runs open-weight AI models in Hetzner's own data centers in the EU. No other AI provider is involved.
+
+* To answer a question, the question, the previous messages of the conversation, and the statistics required to answer it are sent to the Hetzner Inference API. The statistics are anonymous and don't contain personal data about your visitors.
+* Hetzner doesn't store questions or answers (zero data retention) and doesn't use them to train AI models.
+* The conversations are stored in our database, so that you can continue them later. They're only visible to the user or API client who started them and are deleted when you delete them, the dashboard, or your account.
+* We store the number of tokens used per question for billing, but not the content.
+* Pirsch AI can't be used on public dashboards or with access links.
+
 ## You Are in Charge
 
 You are in control of the data we collect for you. You can delete all or part of your data from the settings and export statistics to CSV. We also export raw data if requested.
@@ -47,7 +57,7 @@ You can download and sign the latest version in [English](https://pirsch.io/stat
 
 We use the following subprocessors.
 
-* Hetzner Online GmbH (added in 2020)
+* Hetzner Online GmbH (added in 2020, Inference API for Pirsch AI added in 2026)
 
 ## Privacy Policy Template
 

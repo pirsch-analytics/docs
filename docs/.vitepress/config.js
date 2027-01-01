@@ -107,6 +107,7 @@ export default {
             {
                 text: "Features",
                 items: [
+                    {text: "Pirsch AI", link: "/advanced/ai"},
                     {text: "URL Shortener", link: "/advanced/url-shortener"},
                     {text: "Comparing Statistics", link: "/advanced/comparison"},
                     {text: "Embedding the Dashboard", link: "/advanced/embedding"}
