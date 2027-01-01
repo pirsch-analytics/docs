@@ -107,6 +107,7 @@ export default {
             {
                 text: "Features",
                 items: [
+                    {text: "Pirsch AI", link: "/advanced/ai"},
                     {text: "URL Shortener", link: "/advanced/url-shortener"},
                     {text: "Comparing Statistics", link: "/advanced/comparison"},
                     {text: "Embedding the Dashboard", link: "/advanced/embedding"}
@@ -115,11 +116,10 @@ export default {
             {
                 text: "API and SDKs",
                 items: [
-                    {text: "API Guide v2", link: "/api-sdks/api-guide"},
                     { text: "API v2", link: "/api-sdks/api" },
-                    {text: "API Guide v1", link: "/api-sdks/api-guide-v1"},
-                    {text: "API v1", link: "/api-sdks/api-v1"},
-                    {text: "SDKs", link: "/api-sdks/sdks"}
+                    {text: "SDKs", link: "/api-sdks/sdks"},
+                    {text: "API v1 Guide (Legacy)", link: "/api-sdks/api-guide-v1"},
+                    {text: "API v1 (Legacy)", link: "/api-sdks/api-v1"}
                 ]
             },
             {

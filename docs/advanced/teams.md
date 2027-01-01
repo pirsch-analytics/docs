@@ -18,6 +18,8 @@ You can have members join your teams automatically by adding an auto-join domain
 
 ![Auto-Join](../static/advanced/teams/auto-join.png)
 
+Only the owner of a website can add it to a team or move it to another team, and they must be an Owner or Administrator of the team. Adding a website to a team transfers its ownership to the team owner, so that it is billed to the team owner's subscription. Administrators of a team can remove websites from the team. Websites that belong to a team can't be transferred to another owner. Remove them from the team first.
+
 Teams are **not** white-labeled. Unlike invitations to dashboards, members must have an account on Pirsch. Only direct invitations to dashboards are themed and will use the custom domain if configured.
 
 ## When to Use a Team

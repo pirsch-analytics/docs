@@ -1,5 +1,24 @@
 # Changelog
 
+## 3.1.0
+
+Release: unreleased
+
+* added new API v2 in beta
+* added new fine-grained permission model with custom roles for accounts and teams (Pirsch Plus)
+* added Pirsch AI to ask questions about statistics and create reports and charts (Pirsch Plus, beta)
+* added Pirsch AI budget to the billing page
+* the pa.js script now sends data using API v2 (custom endpoints for proxies keep using API v1)
+* API v1 is now marked as "legacy" (but keeps working indefinitely)
+* optimized loading statistics on the dashboard by only loading the statistics of visible panels and tabs
+* increased the size of the conversion goal dialog
+* improved navigation on smaller screens
+* fixed titles being grouped for periods including imported statistics
+* fixed transferring the ownership of websites that are part of a team
+* fixed permissions of API clients
+* fixed spacing of the reload icon on the dashboard on mobile
+* updated dependencies
+
 ## 3.0.22
 
 Release: 2026-12-22
